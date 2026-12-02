@@ -351,6 +351,20 @@ def test_validate_catalog_params(sample_catalog_rich_controls: Catalog) -> None:
     assert not validator.model_is_valid(sample_catalog_rich_controls, False, None)
 
 
+def test_validate_catalog_loose_param_warning(caplog: pytest.LogCaptureFixture) -> None:
+    """Test the warning names the control that duplicates a catalog level param."""
+    catalog_dict = gens.generate_sample_model(Catalog).model_dump(by_alias=True, exclude_none=True)
+    catalog_dict['params'] = [{'id': 'shared-param', 'label': 'Catalog level'}]
+    catalog_dict['controls'] = [
+        {'id': 'ac-1', 'title': 'First', 'params': [{'id': 'shared-param', 'label': 'Duplicate'}]},
+        {'id': 'ac-2', 'title': 'Second', 'params': [{'id': 'other-param', 'label': 'Other'}]},
+    ]
+    catalog = Catalog.model_validate(catalog_dict)
+    validator: Validator = validator_factory.get(argparse.Namespace(mode=const.VAL_MODE_CATALOG))
+    assert not validator.model_is_valid(catalog, False, None)
+    assert 'Catalog has duplicated parameter id: shared-param in control ac-1' in caplog.text
+
+
 def test_rule_param_values_validator_happy(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test validation of rules in SSP."""
     args = argparse.Namespace(mode=const.VAL_MODE_RULES)
