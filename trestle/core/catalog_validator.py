@@ -17,7 +17,7 @@
 
 import logging
 import pathlib
-from typing import Optional
+from typing import Dict, Optional
 
 from trestle.common.common_types import TopLevelOscalModel
 from trestle.common.list_utils import as_list
@@ -48,15 +48,15 @@ class CatalogValidator(Validator):
             return True
         catalog: Catalog = model
         cat_interface = CatalogInterface(catalog)
-        param_ids = set()
+        param_ids: Dict[Optional[str], str] = {}
         for control in cat_interface.get_all_controls_from_dict():
             for param in as_list(control.params):
                 if param.id in param_ids:
                     logger.warning(f'Catalog has duplicated parameter id: {param.id} in control {control.id}')
                     return False
-                param_ids.add(param.id)
+                param_ids[param.id] = control.id
         for param_id in cat_interface.loose_param_dict.keys():
             if param_id in param_ids:
-                logger.warning(f'Catalog has duplicated parameter id: {param.id} in control {control.id}')
+                logger.warning(f'Catalog has duplicated parameter id: {param_id} in control {param_ids[param_id]}')
                 return False
         return True
