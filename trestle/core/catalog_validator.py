@@ -17,7 +17,7 @@
 
 import logging
 import pathlib
-from typing import Optional
+from typing import Dict, Optional
 
 from trestle.common.common_types import TopLevelOscalModel
 from trestle.common.list_utils import as_list
@@ -48,7 +48,7 @@ class CatalogValidator(Validator):
             return True
         catalog: Catalog = model
         cat_interface = CatalogInterface(catalog)
-        param_ids = {}
+        param_ids: Dict[Optional[str], str] = {}
         for control in cat_interface.get_all_controls_from_dict():
             for param in as_list(control.params):
                 if param.id in param_ids:
