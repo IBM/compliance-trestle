@@ -112,12 +112,13 @@ Only HTTPS and SFTP schemes are allowed for remote URLs. HTTP, FTP, and other pr
 
 ### Port Restrictions
 
-By default, only standard ports are allowed:
+The standard ports are:
 
 - HTTPS: port 443
 - SFTP: port 22
 
-Non-standard ports are blocked unless explicitly configured.
+Non-standard ports are allowed, but trestle logs a warning when one is used. The port is not a security boundary. The
+SSRF protections above apply to the resolved IP address regardless of port.
 
 ## Security Best Practices
 
