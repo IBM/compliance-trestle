@@ -19,7 +19,7 @@ import pathlib
 import shutil
 import socket
 import sys
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import pytest
 
@@ -742,6 +742,36 @@ def test_url_validator_allows_other_cgnat_addresses(monkeypatch) -> None:
     monkeypatch.setattr(socket, 'getaddrinfo', mock_getaddrinfo)
 
     URLSecurityValidator().validate_url('https://example.com/p.json')
+
+
+@pytest.mark.parametrize(
+    'url,expected_port,expected_warning',
+    [
+        ('https://example.com:8443/catalog.json', 8443, True),
+        ('sftp://example.com:2222/catalog.json', 2222, True),
+        ('https://example.com:443/catalog.json', 443, False),
+        ('https://example.com/catalog.json', None, False),
+        ('sftp://example.com:22/catalog.json', 22, False),
+        ('sftp://example.com/catalog.json', None, False),
+    ],
+)
+def test_url_validator_non_standard_ports(
+    monkeypatch, caplog: pytest.LogCaptureFixture, url: str, expected_port: Optional[int], expected_warning: bool
+) -> None:
+    """Test that non-standard ports on HTTPS and SFTP URLs log a warning and do not raise."""
+
+    def mock_getaddrinfo(hostname, port):
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', port or 443))]
+
+    monkeypatch.setattr(socket, 'getaddrinfo', mock_getaddrinfo)
+
+    caplog.clear()
+    URLSecurityValidator().validate_url(url)
+
+    if expected_warning:
+        assert f'Non-standard port {expected_port} detected in URL {url}' in caplog.text
+    else:
+        assert 'Non-standard port' not in caplog.text
 
 
 class TestSSRFBypassVulnerabilities:
