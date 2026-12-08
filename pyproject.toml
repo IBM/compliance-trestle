@@ -290,6 +290,9 @@ ignore = [
 "scripts/**/*.py" = [
     "T20",    # print statements allowed in scripts
 ]
+".github/scripts/**/*.py" = [
+    "T20",    # print statements allowed in scripts
+]
 # RUF100 false-positive: ruff reports noqa as unused when the rule fires at a different
 # column offset than the noqa token — the suppressions are functionally required.
 "trestle/core/commands/author/jinja.py" = ["RUF100"]
