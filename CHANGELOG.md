@@ -2,6 +2,169 @@
 
 <!-- version list -->
 
+## v5.2.2 (2026-12-08)
+
+### Bug Fixes
+
+- Codeql issue ([#2405](https://github.com/oscal-compass/compliance-trestle/pull/2405),
+  [`f25fd2b`](https://github.com/oscal-compass/compliance-trestle/commit/f25fd2b11b76a83c62b4c69642f286741258d602))
+
+- Confine model output paths to the model type directory
+  ([#2427](https://github.com/oscal-compass/compliance-trestle/pull/2427),
+  [`c215e2b`](https://github.com/oscal-compass/compliance-trestle/commit/c215e2b27711f2ea0a6e5804023ebcdb9198a2c1))
+
+- Describe crashes on element path that points to a single value
+  ([#2415](https://github.com/oscal-compass/compliance-trestle/pull/2415),
+  [`f0a6b4f`](https://github.com/oscal-compass/compliance-trestle/commit/f0a6b4f190d003943b0af4bc8e8bc89bc00d7901))
+
+- Disallow external reference to files from OSCAL docs by default
+  ([#2405](https://github.com/oscal-compass/compliance-trestle/pull/2405),
+  [`f25fd2b`](https://github.com/oscal-compass/compliance-trestle/commit/f25fd2b11b76a83c62b4c69642f286741258d602))
+
+- Non-standard ports warning
+  ([#2440](https://github.com/oscal-compass/compliance-trestle/pull/2440),
+  [`125b24a`](https://github.com/oscal-compass/compliance-trestle/commit/125b24a7d01733a6341c2da9122fc85636e55257))
+
+- Parse task quiet option as a boolean
+  ([#2392](https://github.com/oscal-compass/compliance-trestle/pull/2392),
+  [`3ec31fc`](https://github.com/oscal-compass/compliance-trestle/commit/3ec31fcfde7453d51e6e70ea66129458d5322763))
+
+- Pull_request_target ([#2448](https://github.com/oscal-compass/compliance-trestle/pull/2448),
+  [`1c79785`](https://github.com/oscal-compass/compliance-trestle/commit/1c797855af597d2d6e5c99804c8b54620b9d0aed))
+
+- Reasonably limit find download size
+  ([#2406](https://github.com/oscal-compass/compliance-trestle/pull/2406),
+  [`4558481`](https://github.com/oscal-compass/compliance-trestle/commit/455848130aeb2a5a7b5908f82489d71cb0c937b1))
+
+- Reject negative import number in href command
+  ([#2417](https://github.com/oscal-compass/compliance-trestle/pull/2417),
+  [`2ffbcc6`](https://github.com/oscal-compass/compliance-trestle/commit/2ffbcc68c556373f7178e6c7b23386d2f592f1d6))
+
+- Reject statement tags in included markdown
+  ([`bb7a6eb`](https://github.com/oscal-compass/compliance-trestle/commit/bb7a6eb4c8e545df10f531de147f6b2afa61ad5d))
+
+- Reject unc path file references
+  ([#2424](https://github.com/oscal-compass/compliance-trestle/pull/2424),
+  [`db2f38c`](https://github.com/oscal-compass/compliance-trestle/commit/db2f38c3e738c1fd257761c3ecfecb2ab2746a70))
+
+- Report the right param and control in catalog validation
+  ([#2438](https://github.com/oscal-compass/compliance-trestle/pull/2438),
+  [`75f064e`](https://github.com/oscal-compass/compliance-trestle/commit/75f064e3ed6bf2b051a30acc4b6f51882e7ed0c2))
+
+- Time-limited Snyk ignore ([#2441](https://github.com/oscal-compass/compliance-trestle/pull/2441),
+  [`a9df881`](https://github.com/oscal-compass/compliance-trestle/commit/a9df88152c52eb30c895b8b0e892b94d71c91fb0))
+
+- Update doc ([#2405](https://github.com/oscal-compass/compliance-trestle/pull/2405),
+  [`f25fd2b`](https://github.com/oscal-compass/compliance-trestle/commit/f25fd2b11b76a83c62b4c69642f286741258d602))
+
+- Use highest version of python to test fuzz
+  ([#2413](https://github.com/oscal-compass/compliance-trestle/pull/2413),
+  [`bf82b1a`](https://github.com/oscal-compass/compliance-trestle/commit/bf82b1a5074a988adb4e971c35a4f6305f4172d0))
+
+- Validate component title against output directory
+  ([#2425](https://github.com/oscal-compass/compliance-trestle/pull/2425),
+  [`724f737`](https://github.com/oscal-compass/compliance-trestle/commit/724f7372eb65365335ef8f4144196868f9063288))
+
+- Validate the output location BEFORE anything is deleted
+  ([#2426](https://github.com/oscal-compass/compliance-trestle/pull/2426),
+  [`c056094`](https://github.com/oscal-compass/compliance-trestle/commit/c056094cc0e8133af7e5cfd045ae0b5efce6482c))
+
+- Windows tests ([#2405](https://github.com/oscal-compass/compliance-trestle/pull/2405),
+  [`f25fd2b`](https://github.com/oscal-compass/compliance-trestle/commit/f25fd2b11b76a83c62b4c69642f286741258d602))
+
+- **deps**: Bump actions/create-github-app-token from 3.3.0 to 3.4.0
+  ([#2420](https://github.com/oscal-compass/compliance-trestle/pull/2420),
+  [`0be2cae`](https://github.com/oscal-compass/compliance-trestle/commit/0be2cae1d29e53a6de458ad9fa35ee6764332bf2))
+
+- **deps**: Bump ossf/scorecard-action from 2.5.0 to 2.6.0
+  ([#2418](https://github.com/oscal-compass/compliance-trestle/pull/2418),
+  [`f0631f1`](https://github.com/oscal-compass/compliance-trestle/commit/f0631f147621cff34f52b863475ffc18a40e62c1))
+
+- **deps**: Bump pydantic from 2.14.3 to 2.14.4
+  ([#2423](https://github.com/oscal-compass/compliance-trestle/pull/2423),
+  [`68b4a3e`](https://github.com/oscal-compass/compliance-trestle/commit/68b4a3e0dc5b114394e8dcbd95e435bf96735ae7))
+
+- **deps**: Bump pywin32 from 311 to 312
+  ([#2411](https://github.com/oscal-compass/compliance-trestle/pull/2411),
+  [`4a3fbe3`](https://github.com/oscal-compass/compliance-trestle/commit/4a3fbe31d1ca3bae021a68d1a3da1dd0afb2dc89))
+
+- **deps**: Bump SonarSource/sonarqube-scan-action from 8.4.1 to 8.5.0
+  ([#2410](https://github.com/oscal-compass/compliance-trestle/pull/2410),
+  [`78f4602`](https://github.com/oscal-compass/compliance-trestle/commit/78f4602fecbeb3fa9af2198d1a1e696a07abe649))
+
+- **deps**: Bump SonarSource/sonarqube-scan-action from 8.5.0 to 8.5.1
+  ([#2430](https://github.com/oscal-compass/compliance-trestle/pull/2430),
+  [`8c4a551`](https://github.com/oscal-compass/compliance-trestle/commit/8c4a5511553cbed8911dbbb45c0fab3d42a588e2))
+
+- **deps**: Bump the codeql-action group with 2 updates
+  ([#2431](https://github.com/oscal-compass/compliance-trestle/pull/2431),
+  [`b4362d4`](https://github.com/oscal-compass/compliance-trestle/commit/b4362d4e16c16be88465b0b8676be55154cd6702))
+
+- **deps-dev**: Bump datamodel-code-generator from 0.91.0 to 0.95.0
+  ([#2412](https://github.com/oscal-compass/compliance-trestle/pull/2412),
+  [`0c3ed94`](https://github.com/oscal-compass/compliance-trestle/commit/0c3ed940216207cd9bbf022990a6f82c7f75b119))
+
+- **deps-dev**: Bump datamodel-code-generator from 0.95.0 to 0.99.0
+  ([#2419](https://github.com/oscal-compass/compliance-trestle/pull/2419),
+  [`22ed48d`](https://github.com/oscal-compass/compliance-trestle/commit/22ed48dc6882d3d284353128c074e799d626a778))
+
+- **deps-dev**: Bump datamodel-code-generator from 0.99.0 to 0.104.0
+  ([#2435](https://github.com/oscal-compass/compliance-trestle/pull/2435),
+  [`ba0fdf6`](https://github.com/oscal-compass/compliance-trestle/commit/ba0fdf6a2da35345ec93efbb01b5b9bdd95970d3))
+
+- **deps-dev**: Bump mkdocs-git-revision-date-localized-plugin
+  ([#2436](https://github.com/oscal-compass/compliance-trestle/pull/2436),
+  [`db42bd6`](https://github.com/oscal-compass/compliance-trestle/commit/db42bd68fc5d76bf219ca97da4ecb1880b0f0cf3))
+
+- **deps-dev**: Bump mkdocs-material from 9.8.1 to 9.8.2
+  ([#2421](https://github.com/oscal-compass/compliance-trestle/pull/2421),
+  [`468c654`](https://github.com/oscal-compass/compliance-trestle/commit/468c654e7b65f7d2d96362eb45b290dad3d7beb8))
+
+- **deps-dev**: Bump pylint from 4.1.3 to 4.1.4
+  ([#2422](https://github.com/oscal-compass/compliance-trestle/pull/2422),
+  [`ef9a4a5`](https://github.com/oscal-compass/compliance-trestle/commit/ef9a4a50398c61dff4f4999289b19a566fdbf551))
+
+- **deps-dev**: Bump pymdown-extensions from 13.0 to 13.1
+  ([#2407](https://github.com/oscal-compass/compliance-trestle/pull/2407),
+  [`7c5be84`](https://github.com/oscal-compass/compliance-trestle/commit/7c5be8454b8859d1dba9e66e1593e8a971f7d1c5))
+
+- **deps-dev**: Bump pymdown-extensions from 13.1 to 13.1.2
+  ([#2433](https://github.com/oscal-compass/compliance-trestle/pull/2433),
+  [`49afdcc`](https://github.com/oscal-compass/compliance-trestle/commit/49afdcc18237d7c70e749f888a53ebeafe25a51d))
+
+- **deps-dev**: Bump types-paramiko from 5.1.0.20261030 to 5.1.0.20261125
+  ([#2429](https://github.com/oscal-compass/compliance-trestle/pull/2429),
+  [`b2517f8`](https://github.com/oscal-compass/compliance-trestle/commit/b2517f89b6f5894a1c0f5cc7de5e96370f78d451))
+
+- **deps-dev**: Bump types-pyyaml from 6.0.12.20261103 to 6.0.12.20261113
+  ([#2409](https://github.com/oscal-compass/compliance-trestle/pull/2409),
+  [`fd58f26`](https://github.com/oscal-compass/compliance-trestle/commit/fd58f260465a7892540183be59996f0a51f7623f))
+
+- **deps-dev**: Bump types-pyyaml from 6.0.12.20261113 to 6.0.12.20261122
+  ([#2432](https://github.com/oscal-compass/compliance-trestle/pull/2432),
+  [`d6930b9`](https://github.com/oscal-compass/compliance-trestle/commit/d6930b991680d4d3591fe993db30c50e4f3adf50))
+
+- **deps-dev**: Bump types-setuptools
+  ([#2434](https://github.com/oscal-compass/compliance-trestle/pull/2434),
+  [`bf4fc9e`](https://github.com/oscal-compass/compliance-trestle/commit/bf4fc9ecde98e86f36fc44620ddd312858f4648e))
+
+### Chores
+
+- Annotate param_ids in catalog validator
+  ([#2438](https://github.com/oscal-compass/compliance-trestle/pull/2438),
+  [`75f064e`](https://github.com/oscal-compass/compliance-trestle/commit/75f064e3ed6bf2b051a30acc4b6f51882e7ed0c2))
+
+### Documentation
+
+- Add dependency management policy
+  ([#2428](https://github.com/oscal-compass/compliance-trestle/pull/2428),
+  [`dcb39dc`](https://github.com/oscal-compass/compliance-trestle/commit/dcb39dcb37a61f6e3ab58478a152945691a3cf79))
+
+- Publish dependency policy on the documentation site
+  ([#2428](https://github.com/oscal-compass/compliance-trestle/pull/2428),
+  [`dcb39dc`](https://github.com/oscal-compass/compliance-trestle/commit/dcb39dcb37a61f6e3ab58478a152945691a3cf79))
+
+
 ## v5.2.1 (2026-11-10)
 
 ### Bug Fixes
