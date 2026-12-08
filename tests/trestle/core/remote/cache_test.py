@@ -377,6 +377,7 @@ def test_https_fetcher_private_network_override(tmp_trestle_dir: pathlib.Path, b
         assert not fetcher._url_validator.block_private_ips
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_sftp_fetcher_load_system_keys_fails(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test the sftp fetcher when SSHClient loading of system host keys fails."""
 
@@ -390,6 +391,7 @@ def test_sftp_fetcher_load_system_keys_fails(tmp_trestle_dir: pathlib.Path, monk
         fetcher._update_cache()
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_sftp_fetcher_bad_ssh_key(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test the sftp fetcher when the loaded SSH_KEY env var contains a bad SSH key."""
     uri = 'sftp://username:password@some.host/path/to/file.json'
@@ -399,6 +401,7 @@ def test_sftp_fetcher_bad_ssh_key(tmp_trestle_dir: pathlib.Path, monkeypatch: Mo
         fetcher._update_cache()
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_sftp_fetcher_open_fail(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test the sftp fetcher when failing on open_sftp."""
 
@@ -472,6 +475,7 @@ def test_sftp_fetcher_stores_limited_response(tmp_trestle_dir: pathlib.Path, mon
     assert fetcher.get_cached_path().read_bytes() == b'{}'
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_sftp_fetcher_connect_fails(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test sftp during SSHClient connect failure."""
 
@@ -500,6 +504,7 @@ def test_sftp_fetcher_connect_fails(tmp_trestle_dir: pathlib.Path, monkeypatch: 
         _ = cache.FetcherFactory.get_fetcher(tmp_trestle_dir, uri)
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_sftp_fetcher_getuser_fails(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test the sftp call to getpass.getuser."""
 
@@ -559,6 +564,7 @@ def test_fetcher_bad_uri(tmp_trestle_dir: pathlib.Path, uri: str, monkeypatch: M
         cache.FetcherFactory.get_fetcher(tmp_trestle_dir, uri)
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 def test_fetcher_factory(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch) -> None:
     """Test that the fetcher factory correctly resolves functionality."""
     # basic absolute and relative file paths
@@ -584,15 +590,6 @@ def test_fetcher_factory(tmp_trestle_dir: pathlib.Path, monkeypatch: MonkeyPatch
     monkeypatch.setenv('mypassword', 'somep4ss')
     fetcher = cache.FetcherFactory.get_fetcher(tmp_trestle_dir, https_uri)
     assert isinstance(fetcher, cache.HTTPSFetcher)
-
-    # Mock DNS resolution for SFTP tests to avoid "Unable to resolve hostname" errors
-    import socket
-
-    def mock_getaddrinfo(host, port, *args, **kwargs):
-        # Return a fake IP address for any hostname
-        return [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('192.0.2.1', 22))]
-
-    monkeypatch.setattr(socket, 'getaddrinfo', mock_getaddrinfo)
 
     sftp_uri = 'sftp://user@hostname:/path/to/file.json'
     fetcher = cache.FetcherFactory.get_fetcher(tmp_trestle_dir, sftp_uri)
