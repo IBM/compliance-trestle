@@ -68,7 +68,7 @@ def get_gh_user(login: str, token: Optional[str] = None) -> Dict[str, Any]:
     if not login or is_bot(login):
         return {}
     url = f'https://api.github.com/users/{login}'
-    req = urllib.request.Request(url)
+    req = urllib.request.Request(url)  # noqa: S310
     if token:
         req.add_header('Authorization', f'token {token}')
     req.add_header('User-Agent', 'verify-signoff-action')
