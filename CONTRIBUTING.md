@@ -160,6 +160,50 @@ git commit --signoff
 Note that DCO signoff is enforced by [DCO bot](https://github.com/probot/dco). Missing DCO's will be required to be rebased
 with a signed off commit before being accepted.
 
+### DCO requirements for pull requests (squash and merge)
+
+Pull requests into `develop` are squash merged. GitHub creates the squash commit itself: its author is your GitHub
+**profile name** (your login if the profile has no name) and an email address that GitHub chooses from private
+account settings. The squash commit message carries the `Signed-off-by` lines of all your commit messages, and the DCO
+bot, which checks the squash commit after merge, requires one of them to match the squash commit's author name and
+email (case-insensitive). If none does, the DCO check fails after merge and the problem has to be fixed on `develop`.
+
+GitHub does not let this workflow see which email it will use, so the `Verify Sign-off` check relies on your
+**public profile email**, which GitHub uses for the squash commit in practice. This gives high, but not absolute,
+confidence. A PR is flagged unless **all** of the following are true, for every author, including organization members and owners:
+
+1. **Your GitHub profile has a public email.** Set it at <https://github.com/settings/profile> (Public email).
+   Without one, the check cannot know which email GitHub will use and fails.
+
+1. **A commit message contains `Signed-off-by: <profile name> <public email>`.** Use your GitHub profile name
+   (your login if the profile has no name) and your public email. Name and email are compared case-insensitively.
+   Sign-offs that use a different email, or a name that differs from your profile name, do not satisfy this. A sign-off
+   written only in the PR description is **not** carried into the squash commit and does not count.
+
+1. **Every commit is signed off by its author**, i.e. each commit has a `Signed-off-by` matching its own author
+   (`git commit --signoff`). Commits by other people in your PR keep their own sign-offs.
+
+The easiest way to satisfy all three is to set your git identity to your profile name and public email, then commit with `-s`:
+
+```bash
+git config user.name "Your Profile Name"
+git config user.email "your-public-email@example.com"
+git commit --signoff
+```
+
+If the check fails it says why the PR was flagged and what to change. To fix existing commits, re-author and sign them off, for example:
+
+```bash
+git -c user.name="Your Profile Name" -c user.email="your-public-email@example.com" \
+  rebase --exec 'git commit --amend --reset-author --signoff --no-edit' origin/develop
+git push --force-with-lease
+```
+
+Do not change your GitHub profile name or public email between opening the PR and its merge. GitHub reads
+them when the squash commit is created, so a change after the check passes can still cause a DCO failure after merge.
+
+Bot authors (for example `dependabot[bot]`) are skipped.
+
 ## Setup - Developing `trestle`
 
 ### Does `trestle` run correctly on my platform
