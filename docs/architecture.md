@@ -136,7 +136,7 @@ Auto-generated Pydantic v2 classes (via `scripts/gen_oscal.py` from NIST JSON sc
 
 `trestle/common/` provides shared utilities: constants, error types, file and model utilities, and load/validate helpers used throughout the codebase.
 
-`trestle/core/remote/cache.py` provides a `FetcherBase` hierarchy (`LocalFetcher`, `HTTPSFetcher`, `SFTPFetcher`) that resolves URI references in OSCAL documents — including remote catalog imports — to local cached copies. Security validation (`trestle/core/remote/security.py`) blocks private IP ranges and enforces HTTPS.
+`trestle/core/remote/cache.py` provides a `FetcherBase` hierarchy (`LocalFetcher`, `HTTPSFetcher`, `SFTPFetcher`) that resolves URI references in OSCAL documents — including remote catalog imports — to local cached copies. Security validation (`trestle/core/remote/security.py`) blocks private IP ranges and enforces HTTPS. A `LocalFetcher` confines local paths to the trestle workspace unless the caller passes `allow_external=True`, which is done only where the user or calling program named the file directly (for example `trestle import -f`). References read from within documents are never allowed outside the workspace.
 
 ### Transform & Task Pipeline (`trestle/transforms/`, `trestle/tasks/`)
 
@@ -180,6 +180,7 @@ This section documents what users can and cannot expect regarding security from 
   - Remote resource retrieval (`trestle/core/remote/cache.py` and `trestle/core/remote/security.py`) enforces HTTPS/SFTP and includes Server-Side Request Forgery (SSRF) protections.
   - Cloud metadata service endpoints (e.g., `169.254.169.254`, `metadata.google.internal`) and loopback addresses are blocked unconditionally during remote fetches.
   - Optional blocking of RFC 1918 private IP address ranges can be configured via the `TRESTLE_BLOCK_PRIVATE_IPS` environment variable.
+  - Remote objects are streamed to disk and rejected once they exceed a size limit (1 GiB by default), which bounds memory and disk use against a malicious or compromised endpoint. The limit can be changed via the `TRESTLE_MAX_REMOTE_FETCH_BYTES` environment variable. It is a safety ceiling, and parsing a document needs several times its size in memory.
 - **Template Sandbox Execution:**
   - Jinja2 authoring templates (`trestle/core/commands/author/jinja.py`) execute within a `SandboxedEnvironment` to restrict access to dangerous Python attributes (`__class__`, `__globals__`, `__subclasses__`) and mitigate server-side template injection (SSTI) risks.
 - **Cryptographic Provenance & Integrity:**
