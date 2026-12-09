@@ -1608,6 +1608,8 @@ class TestDNSRebindingSSRFProtection:
 
         server = http.server.HTTPServer(('127.0.0.1', 0), _TestHandler)
         ssl_ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+        ssl_ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+
         ssl_ctx.load_cert_chain(str(cert_file), str(key_file))
         server.socket = ssl_ctx.wrap_socket(server.socket, server_side=True)
         port = server.server_port
