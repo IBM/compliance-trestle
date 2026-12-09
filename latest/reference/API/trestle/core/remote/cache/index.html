@@ -1366,7 +1366,7 @@
         <span class=c1># Handle as file:/// form</span>
         <span class=k>if</span> <span class=n>is_file_uri</span><span class=p>:</span>
             <span class=c1># strip off entire header including /</span>
-            <span class=n>uri</span> <span class=o>=</span> <span class=n>uri</span><span class=p>[</span><span class=nb>len</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>FILE_URI</span><span class=p>)</span> <span class=p>:]</span>
+            <span class=n>uri</span> <span class=o>=</span> <span class=n>parse</span><span class=o>.</span><span class=n>unquote</span><span class=p>(</span><span class=n>uri</span><span class=p>[</span><span class=nb>len</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>FILE_URI</span><span class=p>)</span> <span class=p>:])</span>
 
             <span class=c1># if it has a drive letter don't add / to front</span>
             <span class=n>uri</span> <span class=o>=</span> <span class=n>uri</span> <span class=k>if</span> <span class=n>re</span><span class=o>.</span><span class=n>match</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>WINDOWS_DRIVE_LETTER_REGEX</span><span class=p>,</span> <span class=n>uri</span><span class=p>)</span> <span class=k>else</span> <span class=s1>'/'</span> <span class=o>+</span> <span class=n>uri</span>
@@ -1515,7 +1515,7 @@
     <span class=c1># Handle as file:/// form</span>
     <span class=k>if</span> <span class=n>is_file_uri</span><span class=p>:</span>
         <span class=c1># strip off entire header including /</span>
-        <span class=n>uri</span> <span class=o>=</span> <span class=n>uri</span><span class=p>[</span><span class=nb>len</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>FILE_URI</span><span class=p>)</span> <span class=p>:]</span>
+        <span class=n>uri</span> <span class=o>=</span> <span class=n>parse</span><span class=o>.</span><span class=n>unquote</span><span class=p>(</span><span class=n>uri</span><span class=p>[</span><span class=nb>len</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>FILE_URI</span><span class=p>)</span> <span class=p>:])</span>
 
         <span class=c1># if it has a drive letter don't add / to front</span>
         <span class=n>uri</span> <span class=o>=</span> <span class=n>uri</span> <span class=k>if</span> <span class=n>re</span><span class=o>.</span><span class=n>match</span><span class=p>(</span><span class=n>const</span><span class=o>.</span><span class=n>WINDOWS_DRIVE_LETTER_REGEX</span><span class=p>,</span> <span class=n>uri</span><span class=p>)</span> <span class=k>else</span> <span class=s1>'/'</span> <span class=o>+</span> <span class=n>uri</span>
