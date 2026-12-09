@@ -43,4 +43,12 @@ ignore:
           severity issues, pending an upstream fix.
         expires: 2027-03-03T00:00:00.000Z
         created: 2026-12-03T00:00:00.000Z
+  'SNYK-PYTHON-ORJSON-24169316':
+    - '*':
+        reason: >
+          Critical severity out-of-bounds write issue in orjson@3.13.0.
+          3.13.0 is the latest available release and Snyk reports no upgrade
+          or patch available. Accepted risk pending an upstream fix.
+        expires: 2027-03-08T00:00:00.000Z
+        created: 2026-12-08T00:00:00.000Z
 patch: {}
