@@ -571,3 +571,31 @@ def test_multi_task_shared_observation_passes_all_validator() -> None:
     assert sar.results[1].observations[0].uuid != OBS_1_UUID
     all_validator = validator_factory.get(Namespace(mode='all'))
     assert all_validator.model_is_valid(sar, quiet=True, trestle_root=None)
+
+
+def test_competing_check_id_prop_vs_title_observation_priority() -> None:
+    """When two candidate observations compete, assessment-check-id property beats title fallback."""
+    plan = _make_plan()
+    assert plan.local_definitions is not None and plan.local_definitions.activities is not None
+    plan.local_definitions.activities[0].steps = [
+        Step(uuid=STEP_1_UUID, title='check-1', description='Single check-1 step')
+    ]
+    obs_by_title = Observation(
+        uuid=OBS_2_UUID,
+        title='check-1',
+        description='Fallback candidate matching only by title (placed first in input list)',
+        methods=[Methods.EXAMINE],
+        collected=NOW,
+    )
+    obs_by_prop = Observation(
+        uuid=OBS_1_UUID,
+        title='human-readable-observation-title',
+        description='Authoritative candidate matching via assessment-check-id property',
+        methods=[Methods.INTERVIEW],
+        collected=NOW,
+        props=[Property(name=ASSESSMENT_CHECK_ID_PROP, value='check-1', ns=TRESTLE_NS)],
+    )
+    sar = assessment_plan_to_assessment_results(plan, 'ap.json', observations=[obs_by_title, obs_by_prop])
+    assert sar.results[0].observations is not None
+    assert [o.uuid for o in sar.results[0].observations] == [OBS_1_UUID]
+    assert sar.results[0].observations[0].title == 'human-readable-observation-title'
