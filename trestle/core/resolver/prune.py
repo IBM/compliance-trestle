@@ -154,14 +154,12 @@ class Prune(Pipeline.Filter):
             else:
                 group.controls = [*as_list(group.controls), control]
 
-        new_groups: List[cat.Group] = [*group_dict.values()]
-
         new_cat = cat.Catalog(
             uuid=str(uuid4()),
             metadata=catalog.metadata,
             back_matter=common.BackMatter(),
             controls=none_if_empty(cat_controls),
-            groups=none_if_empty(new_groups),
+            groups=none_if_empty([*group_dict.values()]),
             params=catalog.params,
         )
 

@@ -104,13 +104,15 @@ class Import(Pipeline.Filter):
         if cache.FetcherFactory.uri_type_is_not_local(uri_type):
             self._parent_url_root = os.path.dirname(self._import.href)
             logger.debug('parent url root path %s', self._parent_url_root)
-        self._href: str = self._import.href
         logger.debug('import href is %s', self._import.href)
 
     def process(self, _=None) -> Iterator[cat.Catalog]:  # type: ignore
         """Load href for catalog or profile and yield each import as catalog imported by its distinct pipeline."""
+        assert self._import.href
         logger.debug(f'import entering process with href {self._import.href}')
-        fetcher = cache.FetcherFactory.get_fetcher(self._trestle_root, self._href, allow_external=self._allow_external)
+        fetcher = cache.FetcherFactory.get_fetcher(
+            self._trestle_root, self._import.href, allow_external=self._allow_external
+        )
 
         model: Union[cat.Catalog, prof.Profile]
         model, model_type = fetcher.get_oscal()
@@ -151,7 +153,7 @@ class Import(Pipeline.Filter):
                 self._change_prose,
                 self._block_adds,
                 self._block_params,
-                self._params_format or '',
+                self._params_format,
                 self._param_rep,
                 self.show_value_warnings,
                 self.value_assigned_prefix,
