@@ -514,3 +514,122 @@ def test_ssp_to_assessment_plan_error_boundaries() -> None:
     ]
     with pytest.raises(TrestleError, match='Invalid parameter property'):
         ssp_to_assessment_plan(bad_ncname_ssp, 'ssp.json')
+
+
+def test_empty_ssp_full_param_tier_precedence_and_shared_check() -> None:
+    """Cover empty SSP collections, same-param 4-tier precedence, and multi-component shared check."""
+    empty_comps_ssp = _build_reference_ssp()
+    empty_comps_ssp.system_implementation.components.clear()
+    with pytest.raises(TrestleError, match='No eligible components'):
+        ssp_to_assessment_plan(empty_comps_ssp, 'ssp.json')
+
+    empty_reqs_ssp = _build_reference_ssp()
+    empty_reqs_ssp.control_implementation.implemented_requirements.clear()
+    with pytest.raises(TrestleError, match='No applicable controls'):
+        ssp_to_assessment_plan(empty_reqs_ssp, 'ssp.json')
+
+    validator_only_ssp = _build_reference_ssp()
+    validator_only_ssp.system_implementation.components = [
+        c for c in validator_only_ssp.system_implementation.components if c.uuid == _VALIDATOR_UUID
+    ]
+    with pytest.raises(TrestleError, match='No target component assessment activities'):
+        ssp_to_assessment_plan(validator_only_ssp, 'ssp.json')
+
+    shared_rule_props = [
+        _prop('Rule_Id', 'r_shared', 'rs_0'),
+        _prop('Check_Id', 'c_shared', 'rs_0'),
+        _prop('Parameter_Id', 'p_tier', 'rs_0'),
+        _prop('Parameter_Value_Default', 'default_val', 'rs_0'),
+    ]
+    comp_stmt = common.SystemComponent(
+        uuid=_SERVICE_COMP_UUID,
+        type=common.SystemComponentTypeValidValues.service,
+        title='CompStmtOverride',
+        description='Overrides p_tier at statement by-component level',
+        status=_OP_STATUS,
+        props=shared_rule_props,
+    )
+    comp_req_by = common.SystemComponent(
+        uuid=_SECOND_COMP_UUID,
+        type=common.SystemComponentTypeValidValues.service,
+        title='CompReqByOverride',
+        description='Overrides p_tier at requirement by-component level',
+        status=_OP_STATUS,
+        props=shared_rule_props,
+    )
+    comp_req_inherit = common.SystemComponent(
+        uuid=_THIRD_COMP_UUID,
+        type=common.SystemComponentTypeValidValues.service,
+        title='CompReqInherit',
+        description='Inherits p_tier from implemented-requirement over control-implementation',
+        status=_OP_STATUS,
+        props=shared_rule_props,
+    )
+    control_imp = ControlImplementation(
+        description='Four-tier precedence on p_tier and shared c_shared check across components',
+        set_parameters=[common.SetParameter(param_id='p_tier', values=['ctrl_val'])],
+        implemented_requirements=[
+            ImplementedRequirement(
+                uuid='11111111-2222-4333-8444-555555555555',
+                control_id='ac-2',
+                set_parameters=[common.SetParameter(param_id='p_tier', values=['req_val'])],
+                by_components=[
+                    ByComponent(
+                        component_uuid=_SERVICE_COMP_UUID,
+                        uuid='22222222-3333-4444-8555-666666666666',
+                        description='Req-level by-component for comp_stmt (overridden by statement)',
+                        props=[_prop('Rule_Id', 'r_shared')],
+                        set_parameters=[common.SetParameter(param_id='p_tier', values=['req_by_comp_a'])],
+                    ),
+                    ByComponent(
+                        component_uuid=_SECOND_COMP_UUID,
+                        uuid='33333333-4444-4555-8666-777777777777',
+                        description='Req-level by-component for comp_req_by',
+                        props=[_prop('Rule_Id', 'r_shared')],
+                        set_parameters=[common.SetParameter(param_id='p_tier', values=['req_by_comp_b'])],
+                    ),
+                    ByComponent(
+                        component_uuid=_THIRD_COMP_UUID,
+                        uuid='44444444-5555-4666-8777-888888888888',
+                        description='Req-level by-component without set_parameters inherits req_val',
+                        props=[_prop('Rule_Id', 'r_shared')],
+                    ),
+                ],
+                statements=[
+                    Statement(
+                        statement_id='ac-2_smt.a',
+                        uuid='55555555-6666-4777-8888-999999999999',
+                        by_components=[
+                            ByComponent(
+                                component_uuid=_SERVICE_COMP_UUID,
+                                uuid='66666666-7777-4888-8999-aaaaaaaaaaaa',
+                                description='Statement by-component wins over req by-component',
+                                set_parameters=[common.SetParameter(param_id='p_tier', values=['stmt_by_comp_a'])],
+                            )
+                        ],
+                    )
+                ],
+            )
+        ],
+    )
+    plan = ssp_to_assessment_plan(_minimal_ssp([comp_stmt, comp_req_by, comp_req_inherit], control_imp), 'ssp.json')
+    assert plan.local_definitions is not None and plan.local_definitions.activities is not None
+    assert plan.tasks is not None and plan.tasks[0].associated_activities is not None
+    acts_by_uuid = {a.uuid: a for a in plan.local_definitions.activities}
+    assert len(acts_by_uuid) == 3
+
+    tier_by_comp: dict[str, str] = {}
+    for assoc in plan.tasks[0].associated_activities:
+        subj_root = assoc.subjects[0].root
+        assert isinstance(subj_root, common.AssessmentSubjectSpecific)
+        comp_uid = subj_root.include_subjects[0].subject_uuid
+        act = acts_by_uuid[assoc.activity_uuid]
+        assert act.steps is not None and [s.title for s in act.steps] == ['c_shared']
+        params = {prop.name: prop.value for prop in act.props or () if prop.name == 'p_tier'}
+        tier_by_comp[comp_uid] = params['p_tier']
+
+    assert tier_by_comp == {
+        _SERVICE_COMP_UUID: 'stmt_by_comp_a',
+        _SECOND_COMP_UUID: 'req_by_comp_b',
+        _THIRD_COMP_UUID: 'req_val',
+    }
