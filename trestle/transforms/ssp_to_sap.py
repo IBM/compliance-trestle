@@ -56,8 +56,8 @@ class _ImplementationSettings:
 
     mapped_rules: set[str] = field(default_factory=set)
     global_params: dict[str, str] = field(default_factory=dict)
-    req_params: dict[str, str] = field(default_factory=dict)
-    comp_params: dict[str, dict[str, str]] = field(default_factory=dict)
+    req_params: dict[str, dict[str, str]] = field(default_factory=dict)
+    comp_params: dict[tuple[str, str], dict[str, str]] = field(default_factory=dict)
     control_ids: dict[str, None] = field(default_factory=dict)
     controls_by_rule: dict[str, dict[str, None]] = field(default_factory=dict)
 
@@ -154,8 +154,13 @@ def _index_components(
     return nodes, rules_by_comp, local_checks
 
 
+def _rule_ids_from_props(props: list[common.Property] | None) -> list[str]:
+    """Extract stripped Trestle Rule_Id values from an OSCAL property list."""
+    return [p.value.strip() for p in as_list(props) if p.name == const.RULE_ID and _is_trestle_prop(p)]
+
+
 def _extract_settings(control_imp: ControlImplementation) -> _ImplementationSettings:
-    """Extract mapped rules, control IDs, and scoped parameter overrides."""
+    """Extract mapped rules, control IDs, and rule-scoped parameter overrides."""
     settings = _ImplementationSettings()
     _collect_set_params(control_imp.set_parameters, settings.global_params)
 
@@ -169,7 +174,7 @@ def _extract_settings(control_imp: ControlImplementation) -> _ImplementationSett
             *(p for stm in as_list(req.statements) for p in as_list(stm.props)),
             *(p for bc in all_by_comps for p in as_list(bc.props)),
         ]
-        req_rule_ids = [p.value.strip() for p in req_props if p.name == const.RULE_ID and _is_trestle_prop(p)]
+        req_rule_ids = _rule_ids_from_props(req_props)
         if not req_rule_ids:
             continue
 
@@ -177,10 +182,11 @@ def _extract_settings(control_imp: ControlImplementation) -> _ImplementationSett
         for rid in req_rule_ids:
             settings.mapped_rules.add(rid)
             settings.controls_by_rule.setdefault(rid, {})[req.control_id] = None
+            _collect_set_params(req.set_parameters, settings.req_params.setdefault(rid, {}))
 
-        _collect_set_params(req.set_parameters, settings.req_params)
         for bc in all_by_comps:
-            _collect_set_params(bc.set_parameters, settings.comp_params.setdefault(bc.component_uuid, {}))
+            for rid in _rule_ids_from_props(bc.props) or req_rule_ids:
+                _collect_set_params(bc.set_parameters, settings.comp_params.setdefault((bc.component_uuid, rid), {}))
 
     return settings
 
@@ -207,7 +213,6 @@ def _activities_for_component(
 ) -> list[common.Activity]:
     """Generate OSCAL assessment activities for a single target component."""
     activities: list[common.Activity] = []
-    comp_overrides = settings.comp_params.get(comp_uuid, {})
 
     for rule_id in rules_by_comp.get(comp_uuid, ()):
         if rule_id not in settings.mapped_rules:
@@ -220,14 +225,12 @@ def _activities_for_component(
             for cid, desc in check_map.items()
         ]
 
+        comp_overrides = settings.comp_params.get((comp_uuid, rule_id), {})
+        req_overrides = settings.req_params.get(rule_id, {})
+        tiers = (comp_overrides, req_overrides, settings.global_params)
         props = [common.Property(name='method', value='TEST')]
         for param_id, default_val in rule_set.parameters.items():
-            val = (
-                comp_overrides.get(param_id)
-                or settings.req_params.get(param_id)
-                or settings.global_params.get(param_id)
-                or default_val
-            ).strip()
+            val = next((tier[param_id] for tier in tiers if param_id in tier), default_val).strip()
             if val:
                 try:
                     props.append(common.Property(name=param_id, value=val, ns=_TRESTLE_NS, class_='test-parameter'))

@@ -633,3 +633,77 @@ def test_empty_ssp_full_param_tier_precedence_and_shared_check() -> None:
         _SECOND_COMP_UUID: 'req_by_comp_b',
         _THIRD_COMP_UUID: 'req_val',
     }
+
+
+def test_rule_scoped_parameter_isolation_and_explicit_blank_override() -> None:
+    """Keep set-parameters isolated per rule and honor explicit empty overrides over lower tiers."""
+    comp = common.SystemComponent(
+        uuid=_SERVICE_COMP_UUID,
+        type=common.SystemComponentTypeValidValues.service,
+        title='MultiRuleService',
+        description='Implements two rules sharing parameter names across separate requirements',
+        status=_OP_STATUS,
+        props=[
+            _prop('Rule_Id', 'rule_alpha', 'rs_a'),
+            _prop('Check_Id', 'chk_alpha', 'rs_a'),
+            _prop('Parameter_Id', 'p_req', 'rs_a'),
+            _prop('Parameter_Value_Default', 'alpha_req_default', 'rs_a'),
+            _prop('Parameter_Id_1', 'p_comp', 'rs_a'),
+            _prop('Parameter_Value_Default_1', 'alpha_comp_default', 'rs_a'),
+            _prop('Parameter_Id_2', 'p_clear', 'rs_a'),
+            _prop('Parameter_Value_Default_2', 'alpha_clear_default', 'rs_a'),
+            _prop('Rule_Id', 'rule_beta', 'rs_b'),
+            _prop('Check_Id', 'chk_beta', 'rs_b'),
+            _prop('Parameter_Id', 'p_req', 'rs_b'),
+            _prop('Parameter_Value_Default', 'beta_req_default', 'rs_b'),
+            _prop('Parameter_Id_1', 'p_comp', 'rs_b'),
+            _prop('Parameter_Value_Default_1', 'beta_comp_default', 'rs_b'),
+            _prop('Parameter_Id_2', 'p_clear', 'rs_b'),
+            _prop('Parameter_Value_Default_2', 'beta_clear_default', 'rs_b'),
+        ],
+    )
+    control_imp = ControlImplementation(
+        description='Separate requirements mapping rule_alpha and rule_beta on the same component',
+        set_parameters=[common.SetParameter(param_id='p_clear', values=['global_clear_val'])],
+        implemented_requirements=[
+            ImplementedRequirement(
+                uuid='77777777-8888-4999-8aaa-bbbbbbbbbbbb',
+                control_id='ac-2',
+                set_parameters=[common.SetParameter(param_id='p_req', values=['ac2_req_override'])],
+                by_components=[
+                    ByComponent(
+                        component_uuid=_SERVICE_COMP_UUID,
+                        uuid='88888888-9999-4aaa-8bbb-cccccccccccc',
+                        description='Overrides p_comp and explicitly clears p_clear only for rule_alpha',
+                        props=[_prop('Rule_Id', 'rule_alpha')],
+                        set_parameters=[
+                            common.SetParameter(param_id='p_comp', values=['ac2_comp_override']),
+                            common.SetParameter.model_construct(param_id='p_clear', values=['   ']),
+                        ],
+                    )
+                ],
+            ),
+            ImplementedRequirement(
+                uuid='99999999-aaaa-4bbb-8ccc-dddddddddddd',
+                control_id='au-2',
+                by_components=[
+                    ByComponent(
+                        component_uuid=_SERVICE_COMP_UUID,
+                        uuid='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+                        description='Maps rule_beta without overrides so rule_alpha values must not bleed',
+                        props=[_prop('Rule_Id', 'rule_beta')],
+                    )
+                ],
+            ),
+        ],
+    )
+    plan = ssp_to_assessment_plan(_minimal_ssp([comp], control_imp), 'ssp.json')
+    assert plan.local_definitions is not None and plan.local_definitions.activities is not None
+    params_by_rule = {
+        act.title: {p.name: p.value for p in act.props or () if p.class_ == 'test-parameter'}
+        for act in plan.local_definitions.activities
+    }
+    assert params_by_rule == {
+        'rule_alpha': {'p_req': 'ac2_req_override', 'p_comp': 'ac2_comp_override'},
+        'rule_beta': {'p_req': 'beta_req_default', 'p_comp': 'beta_comp_default', 'p_clear': 'global_clear_val'},
+    }
