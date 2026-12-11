@@ -396,6 +396,7 @@ class TestLocalFilePathValidation:
             PathSecurityValidator.validate_local_file_path(workspace, sensitive_path, allow_outside_workspace=True)
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 class TestHTTPSFetcherPathTraversal:
     """Test HTTPSFetcher protection against path traversal attacks."""
 
@@ -434,6 +435,7 @@ class TestHTTPSFetcherPathTraversal:
             HTTPSFetcher(tmp_path, url)
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 class TestSFTPFetcherPathTraversal:
     """Test SFTPFetcher protection against path traversal attacks."""
 
@@ -472,6 +474,7 @@ class TestSFTPFetcherPathTraversal:
             SFTPFetcher(tmp_path, url)
 
 
+@pytest.mark.usefixtures('mock_public_dns')
 class TestRealWorldAttackVectors:
     """Test real-world attack vectors from the security advisory."""
 
