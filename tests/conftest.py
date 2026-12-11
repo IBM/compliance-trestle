@@ -17,6 +17,7 @@
 import os
 import pathlib
 import secrets
+import socket
 import string
 import sys
 from typing import Iterator
@@ -39,6 +40,16 @@ from trestle.oscal.profile import Profile
 from trestle.oscal.ssp import SystemSecurityPlan
 
 TEST_CONFIG: dict = {}
+
+
+@pytest.fixture(scope='function')
+def mock_public_dns(monkeypatch: MonkeyPatch) -> None:
+    """Resolve every hostname to a fixed public IP so remote fetcher tests do not need live DNS."""
+
+    def _getaddrinfo(*args, **kwargs):
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443))]
+
+    monkeypatch.setattr(socket, 'getaddrinfo', _getaddrinfo)
 
 
 @pytest.fixture(scope='function')
