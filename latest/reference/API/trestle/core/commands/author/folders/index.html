@@ -620,10 +620,10 @@
                 <span class=n>versioned_template_dir</span> <span class=o>=</span> <span class=kc>None</span>
                 <span class=c1># checks on naming template name out of type header if needed</span>
                 <span class=k>if</span> <span class=n>validate_by_type_field</span><span class=p>:</span>
-                    <span class=n>template_name</span> <span class=o>=</span> <span class=n>md_api</span><span class=o>.</span><span class=n>processor</span><span class=o>.</span><span class=n>fetch_value_from_header</span><span class=p>(</span>
+                    <span class=n>template_type</span> <span class=o>=</span> <span class=n>md_api</span><span class=o>.</span><span class=n>processor</span><span class=o>.</span><span class=n>fetch_value_from_header</span><span class=p>(</span>
                         <span class=n>instance_file</span><span class=p>,</span> <span class=n>author_const</span><span class=o>.</span><span class=n>TEMPLATE_TYPE_HEADER</span>
                     <span class=p>)</span>
-                    <span class=k>if</span> <span class=n>template_name</span> <span class=ow>is</span> <span class=kc>None</span><span class=p>:</span>
+                    <span class=k>if</span> <span class=n>template_type</span> <span class=ow>is</span> <span class=kc>None</span><span class=p>:</span>
                         <span class=n>logger</span><span class=o>.</span><span class=n>warning</span><span class=p>(</span>
                             <span class=sa>f</span><span class=s1>'INVALID: Instance file </span><span class=si>{</span><span class=n>instance_file_name</span><span class=si>}</span><span class=s1> does not have'</span>
                             <span class=sa>f</span><span class=s1>' </span><span class=si>{</span><span class=n>author_const</span><span class=o>.</span><span class=n>TEMPLATE_TYPE_HEADER</span><span class=si>}</span><span class=s1>'</span>
@@ -631,9 +631,9 @@
                             <span class=s1>' template type field'</span>
                         <span class=p>)</span>
                         <span class=k>return</span> <span class=kc>False</span>
-                    <span class=n>template_name</span> <span class=o>=</span> <span class=n>template_name</span> <span class=o>+</span> <span class=s1>'.md'</span>
+                    <span class=n>template_name</span> <span class=o>=</span> <span class=sa>f</span><span class=s1>'</span><span class=si>{</span><span class=n>template_type</span><span class=si>}</span><span class=s1>.md'</span>
                 <span class=k>else</span><span class=p>:</span>
-                    <span class=n>template_name</span> <span class=o>=</span> <span class=n>instance_file_name</span>
+                    <span class=n>template_name</span> <span class=o>=</span> <span class=nb>str</span><span class=p>(</span><span class=n>instance_file_name</span><span class=p>)</span>
                 <span class=k>if</span> <span class=n>template_version</span> <span class=o>!=</span> <span class=s1>''</span><span class=p>:</span>
                     <span class=n>template_file</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>template_dir</span> <span class=o>/</span> <span class=n>template_name</span>
                     <span class=n>versioned_template_dir</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>template_dir</span>

@@ -153,7 +153,7 @@
 <span class=sd>    All commands that extend this class will validate the state of trestle workspace.</span>
 <span class=sd>    """</span>
 
-    <span class=k>def</span><span class=w> </span><span class=nf>_validate_arguments</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>args</span><span class=p>:</span> <span class=n>argparse</span><span class=o>.</span><span class=n>ArgumentParser</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>int</span><span class=p>:</span>
+    <span class=k>def</span><span class=w> </span><span class=nf>_validate_arguments</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>args</span><span class=p>:</span> <span class=n>argparse</span><span class=o>.</span><span class=n>Namespace</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>int</span><span class=p>:</span>
 <span class=w>        </span><span class=sd>"""Check trestle-root argument is a valid trestle root directory."""</span>
         <span class=n>beta_validation_result</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>_validate_beta_argument</span><span class=p>(</span><span class=n>args</span><span class=p>)</span>
         <span class=k>if</span> <span class=n>beta_validation_result</span> <span class=ow>is</span> <span class=ow>not</span> <span class=kc>None</span><span class=p>:</span>
