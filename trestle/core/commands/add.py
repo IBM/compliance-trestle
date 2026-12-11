@@ -55,7 +55,7 @@ class Add:
         parent_model, _ = ModelUtils.get_stripped_model_type(file_path, args.trestle_root)
         parent_object = parent_model.oscal_read(file_path)
         if parent_object is None:
-            raise err.TrestleError(f'File {file_path} does not exist.')
+            raise err.TrestleError(f'File {file_path} does not exist or could not be read.')
         parent_element = Element(parent_object, classname_to_alias(parent_model.__name__, AliasMode.JSON))
 
         add_plan = Plan()

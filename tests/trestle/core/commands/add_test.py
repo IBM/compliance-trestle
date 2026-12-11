@@ -168,7 +168,7 @@ def test_add_failure(tmp_path: pathlib.Path, sample_catalog_minimal: Catalog, ke
     args = argparse.Namespace(
         file=str(missing_file), element='catalog.metadata.roles', trestle_root=tmp_path, include_optional_fields=False
     )
-    with pytest.raises(err.TrestleError, match='does not exist'):
+    with pytest.raises(err.TrestleError, match='does not exist or could not be read'):
         Add().add_from_args(args)
 
 
