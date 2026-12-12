@@ -295,7 +295,7 @@ class URLSecurityValidator:
                     f'Allowed domains: {", ".join(sorted(self.allowed_domains))}'
                 )
 
-    def _resolve_hostname(self, hostname: str) -> list:
+    def _resolve_hostname(self, hostname: str) -> list[str]:
         """Resolve hostname to IP addresses."""
         try:
             addr_info = socket.getaddrinfo(hostname, None)
