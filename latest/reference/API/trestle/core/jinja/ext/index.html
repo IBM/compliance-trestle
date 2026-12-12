@@ -10,10 +10,20 @@
 <span class=normal>38</span>
 <span class=normal>39</span>
 <span class=normal>40</span>
-<span class=normal>41</span></pre></div></td><td class=code><div><pre><span></span><code><span class=nd>@functools</span><span class=o>.</span><span class=n>cache</span>
-<span class=k>def</span><span class=w> </span><span class=nf>extensions</span><span class=p>()</span> <span class=o>-&gt;</span> <span class=n>List</span><span class=p>[</span><span class=n>Extension</span><span class=p>]:</span>
+<span class=normal>41</span>
+<span class=normal>42</span>
+<span class=normal>43</span>
+<span class=normal>44</span>
+<span class=normal>45</span>
+<span class=normal>46</span></pre></div></td><td class=code><div><pre><span></span><code><span class=nd>@functools</span><span class=o>.</span><span class=n>cache</span>
+<span class=k>def</span><span class=w> </span><span class=nf>extensions</span><span class=p>()</span> <span class=o>-&gt;</span> <span class=n>List</span><span class=p>[</span><span class=n>Type</span><span class=p>[</span><span class=n>Extension</span><span class=p>]]:</span>
 <span class=w>    </span><span class=sd>"""Return list of Jinja extensions packaged with compliance-trestle and included from plugins."""</span>
-    <span class=n>extensions</span> <span class=o>=</span> <span class=p>[</span><span class=n>tags</span><span class=o>.</span><span class=n>MDSectionInclude</span><span class=p>,</span> <span class=n>tags</span><span class=o>.</span><span class=n>MDCleanInclude</span><span class=p>,</span> <span class=n>tags</span><span class=o>.</span><span class=n>MDDatestamp</span><span class=p>,</span> <span class=n>filters</span><span class=o>.</span><span class=n>JinjaSSPFilters</span><span class=p>]</span>
+    <span class=n>extensions</span><span class=p>:</span> <span class=n>List</span><span class=p>[</span><span class=n>Type</span><span class=p>[</span><span class=n>Extension</span><span class=p>]]</span> <span class=o>=</span> <span class=p>[</span>
+        <span class=n>tags</span><span class=o>.</span><span class=n>MDSectionInclude</span><span class=p>,</span>
+        <span class=n>tags</span><span class=o>.</span><span class=n>MDCleanInclude</span><span class=p>,</span>
+        <span class=n>tags</span><span class=o>.</span><span class=n>MDDatestamp</span><span class=p>,</span>
+        <span class=n>filters</span><span class=o>.</span><span class=n>JinjaSSPFilters</span><span class=p>,</span>
+    <span class=p>]</span>
     <span class=c1># This block is uncovered as trestle cannot find plugins in it's unit tests - it is the base module.</span>
     <span class=k>for</span> <span class=n>plugin</span><span class=p>,</span> <span class=n>ext_cls</span> <span class=ow>in</span> <span class=n>discovered_plugins</span><span class=p>(</span><span class=s1>'jinja_ext'</span><span class=p>):</span>  <span class=c1># pragma: nocover</span>
         <span class=c1># add extensions (derived from TrestleJinjaExtension) to extensions list</span>

@@ -1442,7 +1442,7 @@
                     <span class=sa>f</span><span class=s1>'Allowed domains: </span><span class=si>{</span><span class=s2>", "</span><span class=o>.</span><span class=n>join</span><span class=p>(</span><span class=nb>sorted</span><span class=p>(</span><span class=bp>self</span><span class=o>.</span><span class=n>allowed_domains</span><span class=p>))</span><span class=si>}</span><span class=s1>'</span>
                 <span class=p>)</span>
 
-    <span class=k>def</span><span class=w> </span><span class=nf>_resolve_hostname</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>hostname</span><span class=p>:</span> <span class=nb>str</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>list</span><span class=p>:</span>
+    <span class=k>def</span><span class=w> </span><span class=nf>_resolve_hostname</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>hostname</span><span class=p>:</span> <span class=nb>str</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>list</span><span class=p>[</span><span class=nb>str</span><span class=p>]:</span>
 <span class=w>        </span><span class=sd>"""Resolve hostname to IP addresses."""</span>
         <span class=k>try</span><span class=p>:</span>
             <span class=n>addr_info</span> <span class=o>=</span> <span class=n>socket</span><span class=o>.</span><span class=n>getaddrinfo</span><span class=p>(</span><span class=n>hostname</span><span class=p>,</span> <span class=kc>None</span><span class=p>)</span>

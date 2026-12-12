@@ -115,10 +115,10 @@
 
     <span class=n>root</span><span class=p>:</span> <span class=n>List</span><span class=p>[</span><span class=n>Result</span><span class=p>]</span> <span class=o>=</span> <span class=n>Field</span><span class=p>(</span><span class=n>default</span><span class=o>=</span><span class=p>[],</span> <span class=n>min_length</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
 
-    <span class=k>def</span><span class=w> </span><span class=nf>oscal_dict</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+    <span class=k>def</span><span class=w> </span><span class=nf>oscal_dict</span><span class=p>(</span><span class=bp>self</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=n>Dict</span><span class=p>[</span><span class=nb>str</span><span class=p>,</span> <span class=n>Any</span><span class=p>]:</span>
 <span class=w>        </span><span class=sd>"""Return an 'oscal wrapped' dictionary."""</span>
         <span class=n>class_name</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=vm>__class__</span><span class=o>.</span><span class=vm>__name__</span>
-        <span class=n>result</span> <span class=o>=</span> <span class=p>{}</span>
+        <span class=n>result</span><span class=p>:</span> <span class=n>Dict</span><span class=p>[</span><span class=nb>str</span><span class=p>,</span> <span class=n>Any</span><span class=p>]</span> <span class=o>=</span> <span class=p>{}</span>
         <span class=c1># For RootModel, model_dump() returns the root value directly (a list in this case)</span>
         <span class=n>raw_data</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>model_dump</span><span class=p>(</span><span class=n>by_alias</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>exclude_none</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>mode</span><span class=o>=</span><span class=s1>'json'</span><span class=p>)</span>
         <span class=n>result</span><span class=p>[</span><span class=n>classname_to_alias</span><span class=p>(</span><span class=n>class_name</span><span class=p>,</span> <span class=n>AliasMode</span><span class=o>.</span><span class=n>JSON</span><span class=p>)]</span> <span class=o>=</span> <span class=n>raw_data</span>
@@ -139,7 +139,7 @@
         <span class=k>else</span><span class=p>:</span>
             <span class=n>odict</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>model_dump</span><span class=p>(</span><span class=n>by_alias</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>exclude_none</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>mode</span><span class=o>=</span><span class=s1>'json'</span><span class=p>)</span>
 
-        <span class=k>def</span><span class=w> </span><span class=nf>default_encoder</span><span class=p>(</span><span class=n>obj</span><span class=p>):</span>
+        <span class=k>def</span><span class=w> </span><span class=nf>default_encoder</span><span class=p>(</span><span class=n>obj</span><span class=p>:</span> <span class=n>Any</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>str</span><span class=p>:</span>
             <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>obj</span><span class=p>,</span> <span class=n>datetime</span><span class=o>.</span><span class=n>datetime</span><span class=p>):</span>
                 <span class=k>return</span> <span class=n>robust_datetime_serialization</span><span class=p>(</span><span class=n>obj</span><span class=p>)</span>
             <span class=k>raise</span> <span class=ne>TypeError</span><span class=p>(</span><span class=sa>f</span><span class=s1>'Type </span><span class=si>{</span><span class=nb>type</span><span class=p>(</span><span class=n>obj</span><span class=p>)</span><span class=si>}</span><span class=s1> not serializable'</span><span class=p>)</span>
@@ -193,10 +193,10 @@
 <span class=normal>53</span>
 <span class=normal>54</span>
 <span class=normal>55</span>
-<span class=normal>56</span></pre></div></td><td class=code><div><pre><span></span><code><span class=k>def</span><span class=w> </span><span class=nf>oscal_dict</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+<span class=normal>56</span></pre></div></td><td class=code><div><pre><span></span><code><span class=k>def</span><span class=w> </span><span class=nf>oscal_dict</span><span class=p>(</span><span class=bp>self</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=n>Dict</span><span class=p>[</span><span class=nb>str</span><span class=p>,</span> <span class=n>Any</span><span class=p>]:</span>
 <span class=w>    </span><span class=sd>"""Return an 'oscal wrapped' dictionary."""</span>
     <span class=n>class_name</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=vm>__class__</span><span class=o>.</span><span class=vm>__name__</span>
-    <span class=n>result</span> <span class=o>=</span> <span class=p>{}</span>
+    <span class=n>result</span><span class=p>:</span> <span class=n>Dict</span><span class=p>[</span><span class=nb>str</span><span class=p>,</span> <span class=n>Any</span><span class=p>]</span> <span class=o>=</span> <span class=p>{}</span>
     <span class=c1># For RootModel, model_dump() returns the root value directly (a list in this case)</span>
     <span class=n>raw_data</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>model_dump</span><span class=p>(</span><span class=n>by_alias</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>exclude_none</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>mode</span><span class=o>=</span><span class=s1>'json'</span><span class=p>)</span>
     <span class=n>result</span><span class=p>[</span><span class=n>classname_to_alias</span><span class=p>(</span><span class=n>class_name</span><span class=p>,</span> <span class=n>AliasMode</span><span class=o>.</span><span class=n>JSON</span><span class=p>)]</span> <span class=o>=</span> <span class=n>raw_data</span>
@@ -259,7 +259,7 @@
     <span class=k>else</span><span class=p>:</span>
         <span class=n>odict</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>model_dump</span><span class=p>(</span><span class=n>by_alias</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>exclude_none</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>mode</span><span class=o>=</span><span class=s1>'json'</span><span class=p>)</span>
 
-    <span class=k>def</span><span class=w> </span><span class=nf>default_encoder</span><span class=p>(</span><span class=n>obj</span><span class=p>):</span>
+    <span class=k>def</span><span class=w> </span><span class=nf>default_encoder</span><span class=p>(</span><span class=n>obj</span><span class=p>:</span> <span class=n>Any</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>str</span><span class=p>:</span>
         <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>obj</span><span class=p>,</span> <span class=n>datetime</span><span class=o>.</span><span class=n>datetime</span><span class=p>):</span>
             <span class=k>return</span> <span class=n>robust_datetime_serialization</span><span class=p>(</span><span class=n>obj</span><span class=p>)</span>
         <span class=k>raise</span> <span class=ne>TypeError</span><span class=p>(</span><span class=sa>f</span><span class=s1>'Type </span><span class=si>{</span><span class=nb>type</span><span class=p>(</span><span class=n>obj</span><span class=p>)</span><span class=si>}</span><span class=s1> not serializable'</span><span class=p>)</span>
